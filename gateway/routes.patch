@@ -78,3 +78,33 @@ index 771d608..36772b0 100644
 @@ -31,0 +33,2 @@ export function SignUp() {
 +  if (status?.email_verification) return <SignIn />
 +
+diff --git a/web/src/features/users/components/users-columns.tsx b/web/src/features/users/components/users-columns.tsx
+index cbb2cb9..ca3eb6c 100644
+--- a/web/src/features/users/components/users-columns.tsx
++++ b/web/src/features/users/components/users-columns.tsx
+@@ -92 +92 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 80,
++        size: 72,
+@@ -106 +106 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-                <LongText className='max-w-[140px] text-sm font-normal'>
++                <LongText className='max-w-[200px] text-sm font-normal'>
+@@ -182 +182 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 120,
++        size: 92,
+@@ -193 +193 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 180,
++        size: 160,
+@@ -215 +215 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 140,
++        size: 112,
+@@ -235 +235 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 120,
++        size: 84,
+@@ -273 +273 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 240,
++        size: 140,
+@@ -288,2 +288,2 @@ export function useUsersColumns(): ColumnDef<User>[] {
+-        size: 260,
+-        minSize: 240,
++        size: 210,
++        minSize: 210,
