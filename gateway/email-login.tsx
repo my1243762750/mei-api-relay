@@ -53,7 +53,14 @@ export function EmailLogin({ redirectTo }: { redirectTo?: string }) {
         await handleLoginResult(data.data, redirectTo)
       }
     } catch (err) {
-      setMessage(isAxiosError(err) ? err.response?.data?.message || '请求失败，请稍后再试' : err instanceof Error ? err.message : '请求失败')
+      if (isAxiosError(err) && err.response?.status === 429) {
+        const seconds = Number(err.response.headers['retry-after'])
+        setMessage(Number.isFinite(seconds) && seconds > 0
+          ? `请求过于频繁，请在 ${Math.ceil(seconds / 60)} 分钟后重试。`
+          : '请求过于频繁，请稍后重试。')
+      } else {
+        setMessage(isAxiosError(err) ? err.response?.data?.message || '请求失败，请稍后再试' : err instanceof Error ? err.message : '请求失败')
+      }
     } finally {
       if (send && captcha.isTurnstileEnabled) {
         captcha.setTurnstileToken('')

@@ -1,10 +1,22 @@
+diff --git a/middleware/rate-limit.go b/middleware/rate-limit.go
+index 78eb54c..e9bd7a1 100644
+--- a/middleware/rate-limit.go
++++ b/middleware/rate-limit.go
+@@ -196,0 +197,7 @@ func CriticalRateLimit() func(c *gin.Context) {
++func EmailLoginVerifyRateLimit() func(c *gin.Context) {
++	if common.CriticalRateLimitEnable {
++		return rateLimitFactory(common.CriticalRateLimitNum, common.CriticalRateLimitDuration, "MEI:email-login:verify:")
++	}
++	return defNext
++}
++
 diff --git a/router/api-router.go b/router/api-router.go
-index 46195c2..0d9f1a3 100644
+index 46195c2..e7c5a1a 100644
 --- a/router/api-router.go
 +++ b/router/api-router.go
 @@ -45,0 +46,2 @@ func SetApiRouter(router *gin.Engine) {
 +		apiRouter.POST("/user/email-login/code", middleware.EmailVerificationRateLimit(), middleware.TurnstileCheck(), anonymousRequestBodyLimit, controller.SendEmailLoginCode)
-+		apiRouter.POST("/user/email-login/verify", middleware.CriticalRateLimit(), anonymousRequestBodyLimit, controller.CompleteEmailLogin)
++		apiRouter.POST("/user/email-login/verify", middleware.EmailLoginVerifyRateLimit(), anonymousRequestBodyLimit, controller.CompleteEmailLogin)
 diff --git a/web/src/features/auth/sign-in/index.tsx b/web/src/features/auth/sign-in/index.tsx
 index 1b76aad..2f540d2 100644
 --- a/web/src/features/auth/sign-in/index.tsx
