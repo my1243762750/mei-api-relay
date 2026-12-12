@@ -1,0 +1,80 @@
+<style>
+  .relay-about {
+    width: min(calc(100% - 2rem), 67.5rem);
+    margin-inline: auto;
+    padding-block: calc(var(--mei-space-16) + var(--mei-space-6)) var(--mei-space-12);
+    color: var(--mei-text-primary);
+    font: 400 var(--mei-text-base) / 1.65 var(--mei-font-sans);
+  }
+  .relay-about :is(h1, h2, p, dl, dd) { margin: 0; }
+  .relay-about a:focus-visible { outline: 2px solid var(--mei-action); outline-offset: 3px; }
+  .relay-about__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, .58fr);
+    overflow: hidden;
+    border: 1px solid var(--mei-border-default);
+    border-radius: var(--mei-radius-lg);
+    background: var(--mei-bg-elevated);
+  }
+  .relay-about__summary { align-self: center; padding: clamp(1.5rem, 4vw, 3rem); }
+  .relay-about h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.23; letter-spacing: var(--mei-tracking-tight); }
+  .relay-about__summary p { margin-top: var(--mei-space-4); color: var(--mei-text-secondary); }
+  .relay-about__actions { display: flex; flex-wrap: wrap; gap: var(--mei-space-2); margin-top: var(--mei-space-6); }
+  .relay-about__actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mei-space-2);
+    min-height: var(--mei-space-11);
+    padding-inline: var(--mei-space-4);
+    border: 1px solid var(--mei-border-strong);
+    border-radius: var(--mei-radius-md);
+    color: var(--mei-text-primary);
+    font-size: var(--mei-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .relay-about__actions svg { width: 1rem; height: 1rem; }
+  .relay-about__actions a:hover { background: var(--mei-active); }
+  .relay-about__actions a:first-child { border-color: var(--mei-action); background: var(--mei-action); color: var(--mei-on-action); }
+  .relay-about__actions a:first-child:hover { background: var(--mei-action-hover); }
+  .relay-about__visual { display: grid; place-items: center; background: linear-gradient(145deg, #1a244c, #292258 65%, #3a2466); }
+  .relay-about__visual img { display: block; width: 100%; height: 17rem; object-fit: contain; }
+  .relay-about__connection { margin-top: var(--mei-space-8); }
+  .relay-about h2 { display: flex; align-items: center; gap: var(--mei-space-2-5); margin-bottom: var(--mei-space-3); font-size: var(--mei-text-xl); font-weight: 700; }
+  .relay-about h2 svg { width: 1.15rem; height: 1.15rem; color: var(--mei-action); }
+  .relay-about dl { border-block: 1px solid var(--mei-border-default); font-size: var(--mei-text-sm); }
+  .relay-about dl > div { display: grid; grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr); gap: var(--mei-space-2); padding: var(--mei-space-3) 0; }
+  .relay-about dl > div + div { border-top: 1px solid var(--mei-border-default); }
+  .relay-about dt { font-weight: 600; }
+  .relay-about dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--mei-space-2); }
+  .relay-about code { max-width: 100%; padding: var(--mei-space-0-5) var(--mei-space-2); border-radius: var(--mei-radius-sm); background: var(--mei-active); font-family: var(--mei-font-mono); overflow-wrap: anywhere; }
+  .relay-about :is(dd, footer) a { color: var(--mei-link); text-decoration: underline; text-underline-offset: .16em; }
+  .relay-about footer { margin-top: var(--mei-space-5); color: var(--mei-text-secondary); font-size: var(--mei-text-sm); }
+  @media (max-width: 43rem) {
+    .relay-about__intro, .relay-about dl > div { grid-template-columns: 1fr; }
+    .relay-about__visual { display: none; }
+  }
+</style>
+
+<article class="relay-about" aria-labelledby="relay-about-title">
+  <section class="relay-about__intro">
+    <div class="relay-about__summary">
+      <h1 id="relay-about-title">关于 MEI 中转</h1>
+      <p>通过同一个 OpenAI 兼容地址，在 Codex CLI、OpenClaw 和其他兼容工具中调用本站提供的模型。</p>
+      <div class="relay-about__actions">
+        <a href="/guide/">查看接入指南 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="/pricing"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>模型广场</a>
+      </div>
+    </div>
+    <div class="relay-about__visual" aria-hidden="true"><img src="/_relay-site/auth-relay-v1.svg" alt="" width="400" height="380"></div>
+  </section>
+  <section class="relay-about__connection" aria-labelledby="relay-about-connection">
+    <h2 id="relay-about-connection"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7m2.7 4.7a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7"/></svg>连接信息</h2>
+    <dl>
+      <div><dt>Base URL</dt><dd><code>https://meiyang886.top/v1</code></dd></div>
+      <div><dt>兼容接口</dt><dd><code>/v1/responses</code><code>/v1/chat/completions</code></dd></div>
+      <div><dt>API 密钥</dt><dd><a href="/keys">登录后管理 API 密钥</a></dd></div>
+    </dl>
+  </section>
+  <footer>网关基于 <a href="https://github.com/QuantumNous/new-api">New API</a>，源自 <a href="https://github.com/songquanpeng/one-api">One API</a>，遵循 <a href="https://github.com/QuantumNous/new-api/blob/main/LICENSE">AGPL v3.0</a>。</footer>
+</article>

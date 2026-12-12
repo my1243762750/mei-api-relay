@@ -1,0 +1,46 @@
+---
+title: MEI 中转
+description: 在 Codex CLI、OpenClaw 或其他 AI Agent 中调用 Codex 模型。
+template: splash
+hero:
+  title: 把 Codex 接入你的工具
+  tagline: 一个 OpenAI 兼容地址，连接 Codex CLI、OpenClaw 和其他 AI Agent。
+  actions:
+    - text: 查看接入指南
+      link: /guide/
+      icon: right-arrow
+    - text: 浏览模型
+      link: /pricing
+      variant: secondary
+---
+
+import { Code, Icon } from '@astrojs/starlight/components';
+
+export const baseUrl = new URL('/v1', import.meta.env.SITE).href;
+
+<div className="relay-home not-content">
+  <section className="relay-connect relay-code" aria-labelledby="relay-connect-title">
+    <div className="relay-connect-header">
+      <div>
+        <h2 id="relay-connect-title">连接参数</h2>
+        <p>在客户端添加自定义 OpenAI 提供商。</p>
+      </div>
+      <a className="relay-key-link" href="/keys">管理 API 密钥 <Icon name="right-arrow" /></a>
+    </div>
+    <dl className="relay-home-fields">
+      <div className="relay-field">
+        <dt>Base URL</dt>
+        <dd><Code code={baseUrl} lang="text" frame="none" /></dd>
+      </div>
+      <div className="relay-field">
+        <dt>示例模型 ID</dt>
+        <dd><Code code="gpt-6.2-sol" lang="text" frame="none" /></dd>
+      </div>
+    </dl>
+    <div className="relay-interfaces">
+      <span>兼容接口</span>
+      <code>/v1/responses</code>
+      <code>/v1/chat/completions</code>
+    </div>
+  </section>
+</div>

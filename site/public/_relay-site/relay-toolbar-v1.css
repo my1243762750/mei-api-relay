@@ -1,0 +1,119 @@
+.relay-toolbar {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: var(--relay-header-edge);
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: var(--mei-space-1);
+  color: var(--mei-text-primary);
+  font: var(--mei-weight-medium) var(--mei-text-sm) / 1.4 var(--mei-font-sans);
+}
+
+.relay-toolbar [hidden] { display: none; }
+
+.relay-toolbar__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mei-space-2);
+  min-width: var(--mei-space-9);
+  height: var(--mei-space-9);
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--mei-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.relay-toolbar__button:hover,
+.relay-toolbar__button[aria-expanded='true'] {
+  background: var(--mei-active);
+  color: var(--mei-action);
+}
+
+.relay-toolbar__button:focus-visible,
+.relay-toolbar__panel :is(a, button):focus-visible {
+  outline: 2px solid var(--mei-action);
+  outline-offset: 2px;
+}
+
+.relay-toolbar__button svg { width: 20px; height: 20px; flex: none; }
+
+.relay-toolbar__search {
+  justify-content: flex-start;
+  width: 9rem;
+  padding-inline: var(--mei-space-2-5);
+  border-color: var(--mei-border-default);
+  background: var(--mei-bg-surface);
+  color: var(--mei-text-secondary);
+}
+
+.relay-toolbar__account:not([hidden]) { min-width: var(--mei-space-9); }
+.relay-toolbar__login:not([hidden]) { padding-inline: var(--mei-space-2-5); background: var(--mei-action); color: var(--mei-on-action); }
+.relay-toolbar__login:hover { background: var(--mei-action-hover); }
+
+.relay-toolbar__panel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--mei-space-2));
+  inset-inline-end: 0;
+  z-index: 4;
+  min-width: 10rem;
+  max-width: calc(100vw - var(--mei-space-8));
+  max-height: min(24rem, 75svh);
+  overflow: auto;
+  margin: 0;
+  padding: var(--mei-space-2);
+  border: 1px solid var(--mei-border-default);
+  border-radius: var(--mei-radius-md);
+  background: var(--mei-bg-elevated);
+  color: var(--mei-text-primary);
+  box-shadow: var(--mei-shadow-lg);
+}
+
+.relay-toolbar__panel :is(a, button) {
+  display: block;
+  width: 100%;
+  padding: var(--mei-space-2) var(--mei-space-2-5);
+  border: 0;
+  border-radius: var(--mei-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.relay-toolbar__panel :is(a, button):hover,
+.relay-toolbar__panel button[aria-pressed='true'] { background: var(--mei-active); color: var(--mei-action); }
+.relay-toolbar__panel p { margin: 0; padding: var(--mei-space-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+.relay-toolbar__panel[data-tool='notices'] { width: 20rem; }
+.relay-toolbar__panel p + p { border-top: 1px solid var(--mei-border-default); }
+
+.relay-header[data-relay-toolbar] > :is(.theme, .account),
+body[data-relay-gateway] #root header > div > nav[data-relay-toolbar] > div:nth-child(2) > :not(a),
+body[data-relay-gateway] #root header > div > nav[data-relay-toolbar] > div:nth-child(2) > a[href^='/sign-in'],
+body[data-relay-gateway] #root header > div > nav[data-relay-toolbar] > div:nth-child(3),
+body[data-relay-gateway] #root header > div[data-relay-toolbar] > div:has(> div > nav) > button {
+  display: none;
+}
+
+@media (width < 72rem) {
+  .relay-toolbar__search { justify-content: center; width: var(--mei-space-9); padding-inline: 0; }
+  .relay-toolbar__search span { display: none; }
+}
+
+@media (width < 30rem) {
+  .relay-toolbar { gap: 1px; }
+  .relay-toolbar__button { min-width: var(--mei-space-8); height: var(--mei-space-8); }
+  .relay-toolbar__search { width: var(--mei-space-8); }
+  .relay-toolbar__button svg { width: 17px; height: 17px; }
+  body[data-relay-gateway] #root header div[class*='system-brand'] { max-width: calc(100% - 11rem); }
+}

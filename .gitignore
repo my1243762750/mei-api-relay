@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+gateway.env
+data/
+.owner-access.txt
+site/.astro/
+site/dist/
+site/node_modules/

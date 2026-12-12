@@ -1,0 +1,38 @@
+main:has(.relay-guide) .hero {
+  display: block;
+  margin: 0 0 var(--mei-space-6);
+  padding: clamp(var(--mei-space-5), 4vw, var(--mei-space-10));
+  border-radius: var(--mei-radius-xl);
+  background: linear-gradient(118deg, var(--mei-hero-a), var(--mei-hero-b));
+}
+main:has(.relay-guide) .hero .stack { flex-flow: row wrap; justify-content: space-between; align-items: center; gap: var(--mei-space-4); text-align: start; }
+main:has(.relay-guide) .hero .copy { align-items: flex-start; gap: var(--mei-space-2); }
+main:has(.relay-guide) .hero h1 { margin: 0; font-size: var(--mei-text-4xl); font-weight: var(--mei-weight-bold); letter-spacing: var(--mei-tracking-tight); }
+main:has(.relay-guide) .hero .tagline { color: var(--mei-text-secondary); font-size: var(--mei-text-base); }
+main:has(.relay-guide) .hero .actions { justify-content: flex-start; gap: var(--mei-space-2); }
+
+.relay-guide { color: var(--mei-text-primary); }
+.guide-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: var(--mei-space-4); }
+.guide-card { min-width: 0; padding: clamp(var(--mei-space-4), 2vw, var(--mei-space-6)); border: 1px solid var(--mei-border-default); border-radius: var(--mei-radius-xl); background: var(--mei-bg-elevated); }
+.guide-card h2 { display: flex; align-items: center; gap: var(--mei-space-2); margin: 0 0 var(--mei-space-4); font-size: var(--mei-text-xl); line-height: var(--mei-leading-tight); }
+.guide-card h2 svg { flex: 0 0 auto; color: var(--mei-action); }
+.guide-card p, .guide-card dd { color: var(--mei-text-secondary); font-size: var(--mei-text-sm); line-height: var(--mei-leading-relaxed); }
+.guide-card a { color: var(--mei-link); text-underline-offset: .18em; }
+.guide-card p { margin: var(--mei-space-2) 0; }
+.guide-card :not(pre) > code { padding: var(--mei-space-0-5) var(--mei-space-1); border-radius: var(--mei-radius-sm); background: var(--mei-active); color: var(--mei-text-primary); font-size: .86em; }
+.guide-fields, .guide-fields dd { margin: 0; }
+.guide-fields > div { padding: var(--mei-space-2-5) 0; }
+.guide-fields > div + div { border-top: 1px solid var(--mei-border-default); }
+.guide-fields dt { margin: 0 0 var(--mei-space-1); font-size: var(--mei-text-sm); font-weight: var(--mei-weight-semibold); }
+
+.guide-tools [role='tablist'] { align-items: center; width: fit-content; min-width: 0; gap: var(--mei-space-1); margin: 0; padding: var(--mei-space-1); border: 0; border-radius: var(--mei-radius-lg); background: var(--mei-bg-surface); }
+.guide-tools .tab > [role='tab'] { border-radius: var(--mei-radius-md); padding: var(--mei-space-1-5) var(--mei-space-2-5); box-shadow: none; color: var(--mei-text-secondary); font-size: var(--mei-text-sm); white-space: nowrap; }
+.guide-tools .tab > [aria-selected='true'] { background: var(--mei-active); color: var(--mei-action); }
+.guide-tools [role='tabpanel'] { margin-top: var(--mei-space-3); }
+.guide-verify { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); align-items: center; gap: var(--mei-space-4); margin-top: var(--mei-space-4); }
+.guide-verify h2 { margin-bottom: var(--mei-space-1); }
+.guide-verify p { margin-bottom: 0; }
+
+@media (max-width: 49rem) {
+  .guide-grid, .guide-verify { grid-template-columns: minmax(0, 1fr); }
+}

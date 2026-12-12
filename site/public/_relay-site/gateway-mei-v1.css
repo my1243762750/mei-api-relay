@@ -1,0 +1,152 @@
+body[data-relay-gateway]:not([data-theme-preset]) {
+  --background: var(--mei-bg-surface);
+  --foreground: var(--mei-text-primary);
+  --card: var(--mei-bg-elevated);
+  --card-foreground: var(--mei-text-primary);
+  --popover: var(--mei-bg-elevated);
+  --popover-foreground: var(--mei-text-primary);
+  --primary: var(--mei-action);
+  --primary-foreground: var(--mei-on-action);
+  --secondary: var(--mei-active);
+  --secondary-foreground: var(--mei-action);
+  --muted: color-mix(in srgb, var(--mei-bg-surface) 65%, var(--mei-border-default));
+  --muted-foreground: var(--mei-text-secondary);
+  --accent: var(--mei-active);
+  --accent-foreground: var(--mei-action);
+  --border: var(--mei-border-default);
+  --input: var(--mei-border-default);
+  --ring: var(--mei-action);
+  --neutral: var(--mei-neutral-300);
+  --neutral-foreground: var(--mei-neutral-900);
+  --chart-1: var(--mei-blue-600);
+  --chart-2: var(--mei-blue-400);
+  --chart-3: var(--mei-primary-500);
+  --chart-4: var(--mei-violet-400);
+  --chart-5: var(--mei-neutral-500);
+  --overview-accent-1: var(--mei-blue-600);
+  --overview-accent-2: var(--mei-primary-600);
+  --overview-accent-3: var(--mei-violet-500);
+  --sidebar: var(--mei-bg-page);
+  --sidebar-foreground: var(--mei-text-primary);
+  --sidebar-primary: var(--mei-action);
+  --sidebar-primary-foreground: var(--mei-on-action);
+  --sidebar-accent: var(--mei-active);
+  --sidebar-accent-foreground: var(--mei-action);
+  --sidebar-border: var(--mei-border-default);
+  --sidebar-ring: var(--mei-action);
+  --table-row: var(--mei-bg-elevated);
+  --table-header: var(--mei-bg-surface);
+  --table-header-hover: var(--mei-active);
+  --table-row-hover: var(--mei-active);
+  --skeleton-base: var(--muted);
+  --skeleton-highlight: var(--mei-bg-elevated);
+}
+
+body[data-relay-gateway]:not([data-theme-font]),
+body[data-relay-gateway][data-theme-font='system'] { --font-ui-sans: var(--mei-font-sans); }
+body[data-relay-gateway]:not([data-theme-radius]) { --radius: var(--mei-radius-lg); }
+
+body[data-relay-gateway] ::selection { background: var(--mei-active); color: var(--mei-text-primary); }
+
+body[data-relay-gateway] #root header:has(> div > nav) {
+  border-bottom: 1px solid var(--border);
+  background: var(--mei-bg-page);
+}
+body[data-relay-gateway] #root header:has(> div > nav) > div {
+  max-width: 80rem;
+  padding-block: 0;
+}
+body[data-relay-gateway] #root header:has(> div > nav) nav {
+  min-height: var(--mei-space-16);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 transparent;
+  backdrop-filter: none;
+}
+body[data-relay-gateway] #root header:has(> div > nav) a:has(img) {
+  color: var(--foreground);
+  font-weight: var(--mei-weight-bold);
+}
+body[data-relay-gateway] #root header:has(> div > nav) a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+body[data-relay-gateway] #root [data-sidebar='sidebar'] { background: var(--sidebar); }
+body[data-relay-gateway] #root [data-sidebar='menu-button'][data-active='true'] {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+body[data-relay-gateway] button[data-slot='button']:focus-visible,
+body[data-relay-gateway] [role='tab']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+body[data-relay-gateway] [data-slot='input'] { background-color: var(--mei-bg-surface); }
+body[data-relay-gateway] :is([data-slot='dialog-content'], [data-slot='sheet-content'], [data-slot='drawer-content']) { background: var(--popover); }
+body[data-relay-gateway] #root [data-slot='table-container'] {
+  border-radius: var(--mei-radius-lg);
+  background: var(--card);
+}
+body[data-relay-gateway] #root [data-slot='table-header'] { background: var(--table-header); }
+body[data-relay-gateway] :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 1; }
+
+body[data-relay-gateway] #root:has(header a[href='/about'][aria-current='page']) main > div {
+  max-width: 67.5rem;
+  padding: clamp(var(--mei-space-5), 5vw, var(--mei-space-12));
+  border-radius: var(--mei-radius-xl);
+  background: linear-gradient(118deg, var(--mei-hero-a), var(--mei-hero-b));
+}
+body[data-relay-gateway] #root:has(header a[href='/about'][aria-current='page']) main :is(h1, h2):first-child {
+  color: var(--foreground);
+  font-size: clamp(var(--mei-text-2xl), 4vw, var(--mei-text-4xl));
+  font-weight: var(--mei-weight-bold);
+  line-height: var(--mei-leading-tight);
+}
+body[data-relay-gateway] #root:has(header a[href='/about'][aria-current='page']) main p {
+  max-width: 62ch;
+  color: var(--muted-foreground);
+  line-height: var(--mei-leading-relaxed);
+}
+body[data-relay-gateway] #root:has(header a[href='/about'][aria-current='page']) main a {
+  color: var(--mei-link);
+  text-underline-offset: .22em;
+}
+
+body[data-relay-gateway] #root .grid.h-svh.max-w-none {
+  min-height: 100svh;
+  height: auto;
+  background: radial-gradient(ellipse at 20% 0%, var(--mei-hero-a), transparent 55%),
+              radial-gradient(ellipse at 80% 20%, var(--mei-hero-b), transparent 50%),
+              var(--background);
+}
+body[data-relay-gateway] #root .grid.h-svh.max-w-none > .container {
+  padding: var(--mei-space-24) var(--mei-space-4) var(--mei-space-8);
+}
+body[data-relay-gateway] #root .grid.h-svh.max-w-none > .container > div {
+  width: 100%;
+  max-width: 29rem;
+  padding: clamp(var(--mei-space-5), 4vw, var(--mei-space-10));
+  border: 1px solid var(--border);
+  border-radius: var(--mei-radius-2xl);
+  background: var(--card);
+}
+body[data-relay-gateway] #root .grid.h-svh.max-w-none h2 {
+  font-size: var(--mei-text-3xl);
+  font-weight: var(--mei-weight-bold);
+  letter-spacing: var(--mei-tracking-tight);
+}
+body[data-relay-gateway] #root .grid.h-svh.max-w-none button[type='submit'] {
+  min-height: var(--mei-space-11);
+  border-radius: var(--mei-radius-lg);
+}
+
+body[data-relay-gateway] #root [aria-hidden='true'][style*='radial-gradient'] {
+  background: linear-gradient(115deg, var(--mei-hero-a), var(--mei-hero-b)) !important;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-relay-gateway] #root header:has(> div > nav) :is(div, nav) { transition-duration: 0s; }
+}

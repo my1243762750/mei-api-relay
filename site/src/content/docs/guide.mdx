@@ -1,0 +1,84 @@
+---
+title: Agent 接入指南
+description: 获取 API Key，配置你的 Agent，验证中转连接。
+template: splash
+hero:
+  tagline: 选择你的 AI Agent，复制配置即可接入。
+  actions:
+    - text: 模型广场
+      link: /pricing
+      variant: secondary
+    - text: 管理 API 密钥
+      link: /keys
+      icon: right-arrow
+---
+
+import { Code, Icon, TabItem, Tabs } from '@astrojs/starlight/components';
+import '../../styles/guide.css';
+
+export const baseUrl = new URL('/v1', import.meta.env.SITE).href;
+export const model = 'gpt-6.2-sol';
+export const codexConfig = `model = "${model}"
+model_provider = "relay"
+
+[model_providers.relay]
+name = "MEI 中转"
+base_url = "${baseUrl}"
+env_key = "CODEX_RELAY_KEY"
+wire_api = "responses"
+supports_websockets = false`;
+export const verify = `curl -fsS ${baseUrl}/models \\
+  -H "Authorization: Bearer $CODEX_RELAY_KEY"`;
+
+<div className="relay-guide relay-code not-content">
+  <div className="guide-grid">
+    <section className="guide-card" aria-labelledby="connection-title">
+      <h2 id="connection-title"><Icon name="link" />连接参数</h2>
+      <dl className="guide-fields relay-field">
+        <div>
+          <dt>Base URL</dt>
+          <dd><Code code={baseUrl} lang="text" frame="none" /></dd>
+        </div>
+        <div>
+          <dt>API Key</dt>
+          <dd>向管理员领取，或登录后在 <a href="/keys">密钥管理</a> 创建。</dd>
+        </div>
+        <div>
+          <dt>模型 ID</dt>
+          <dd><Code code={model} lang="text" frame="none" /></dd>
+        </div>
+        <div>
+          <dt>接口</dt>
+          <dd>OpenAI Responses<br />Chat Completions</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section className="guide-card guide-tools" aria-labelledby="tool-title">
+      <h2 id="tool-title"><Icon name="setting" />配置你的工具</h2>
+      <Tabs>
+        <TabItem label="Codex CLI">
+          <p>把 API Key 存为环境变量 <code>CODEX_RELAY_KEY</code>，将以下配置合并到 <code>~/.codex/config.toml</code>。</p>
+          <Code code={codexConfig} lang="toml" title="config.toml" wrap={true} />
+        </TabItem>
+        <TabItem label="OpenClaw">
+          <p>在 <code>models.providers</code> 添加自定义提供商，填写 Base URL、API Key 和模型 ID。</p>
+          <p>将协议字段 <code>api</code> 设为 <code>openai-responses</code>。</p>
+          <a href="https://docs.openclaw.ai/gateway/config-tools/custom-providers">查看 OpenClaw 自定义提供商文档</a>
+        </TabItem>
+        <TabItem label="其他工具">
+          <p>选择自定义 OpenAI 提供商，填写 Base URL、API Key 和模型 ID。</p>
+          <p>根据工具支持的接口选择 Responses 或 Chat Completions。</p>
+        </TabItem>
+      </Tabs>
+    </section>
+  </div>
+
+  <section className="guide-card guide-verify" aria-labelledby="verify-title">
+    <div>
+      <h2 id="verify-title"><Icon name="approve-check-circle" />验证连接</h2>
+      <p>设置 <code>CODEX_RELAY_KEY</code> 后运行。返回 401 时请核对密钥。</p>
+    </div>
+    <Code code={verify} lang="bash" frame="none" wrap={true} />
+  </section>
+</div>

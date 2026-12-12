@@ -1,0 +1,58 @@
+:root {
+  --sl-font: var(--mei-font-sans);
+  --sl-font-mono: var(--mei-font-mono);
+  --sl-nav-height: var(--mei-space-16);
+  --sl-text-h1: var(--mei-text-5xl);
+  --sl-color-white: var(--mei-text-primary);
+  --sl-color-gray-1: var(--mei-text-primary);
+  --sl-color-gray-2: var(--mei-text-secondary);
+  --sl-color-gray-3: var(--mei-text-secondary);
+  --sl-color-gray-5: var(--mei-border-default);
+  --sl-color-gray-6: var(--mei-bg-surface);
+  --sl-color-black: var(--mei-bg-page);
+  --sl-color-bg: var(--mei-bg-surface);
+  --sl-color-bg-nav: var(--mei-bg-page);
+  --sl-color-hairline: var(--mei-border-default);
+  --sl-color-accent: var(--mei-action);
+  --sl-color-accent-high: var(--mei-action);
+  --sl-color-accent-low: var(--mei-active);
+  --sl-color-text: var(--mei-text-primary);
+  --sl-color-text-accent: var(--mei-action);
+}
+
+body { font-family: var(--mei-font-sans); }
+:focus-visible { outline: 2px solid var(--mei-action); outline-offset: 3px; }
+::selection { background: var(--mei-active); color: var(--mei-text-primary); }
+
+.sl-link-button {
+  min-height: var(--mei-space-11);
+  padding: var(--mei-space-2-5) var(--mei-space-5);
+  border-radius: var(--mei-radius-lg);
+  font-size: var(--mei-text-sm);
+  font-weight: var(--mei-weight-semibold);
+}
+.sl-link-button.primary { border-color: var(--mei-action); background: var(--mei-action); color: var(--mei-on-action); }
+.sl-link-button.primary:hover { border-color: var(--mei-action-hover); background: var(--mei-action-hover); color: var(--mei-on-action); }
+.sl-link-button.secondary { border-color: var(--mei-border-default); background: var(--mei-bg-elevated); color: var(--mei-action); }
+.sl-link-button.secondary:hover { background: var(--mei-active); color: var(--mei-action); }
+
+.relay-code .expressive-code {
+  --ec-codeBg: var(--mei-bg-surface);
+  --ec-codeFg: var(--mei-text-primary);
+  --ec-brdCol: var(--mei-border-default);
+  --ec-brdRad: var(--mei-radius-md);
+  --ec-codePadInl: var(--mei-space-3);
+  --ec-codePadBlk: var(--mei-space-2);
+  --ec-frm-edBg: var(--mei-bg-surface);
+  --ec-frm-edTabBarBg: var(--mei-bg-surface);
+  --ec-frm-edActTabBg: var(--mei-bg-elevated);
+  --ec-frm-edActTabFg: var(--mei-text-primary);
+  --ec-frm-edActTabBrdCol: var(--mei-border-default);
+  --ec-frm-edActTabIndTopCol: var(--mei-action);
+  --ec-frm-inlBtnFg: var(--mei-action);
+  --ec-frm-inlBtnBrd: var(--mei-border-default);
+}
+.relay-code .expressive-code pre { font-size: var(--mei-text-sm); }
+.relay-code .expressive-code .copy button { opacity: 1; }
+.relay-field .expressive-code pre { padding-inline-end: var(--mei-space-11); }
+.relay-field .expressive-code .ec-line .code { color: var(--mei-text-primary); }
