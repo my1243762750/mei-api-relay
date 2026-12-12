@@ -51,6 +51,7 @@
 | `MEI_BIND`、`MEI_PORT` | 监听地址和端口。修改端口后，同步调整本地示例中的 `8080` |
 | `PUBLIC_ORIGIN` | 默认 `http://localhost:<MEI_PORT>`。部署时填外部 HTTPS 地址，无路径或尾部斜杠 |
 | `NPM_REGISTRY` | 前端构建的 npm 源，默认 `https://registry.npmjs.org/` |
+| `MEI_TRUSTED_EDGE_IP` | 可选。仅当入口由可信反代独占时，填 portal 实际看到的反代来源 IP，使限流按客户 IP 计数 |
 | `SESSION_SECRET` | 用 `openssl rand -hex 32` 生成并保存 |
 | `TZ` | 时区 |
 
@@ -86,6 +87,7 @@ server {
         proxy_pass http://127.0.0.1:8080;
         proxy_http_version 1.1;
         proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
         proxy_buffering off;
         proxy_request_buffering off;
         proxy_read_timeout 900s;
@@ -93,6 +95,6 @@ server {
 }
 ```
 
-示例关闭了流式响应缓冲。多用户部署时，先验证登录限流，反代后的请求可能共用一个来源 IP。
+用两个不同公网出口各访问一次，经 `docker compose logs portal` 确认记录的是各自的 IP。修改 `MEI_TRUSTED_EDGE_IP` 后重新构建。
 
 </details>

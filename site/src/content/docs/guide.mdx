@@ -68,7 +68,7 @@ export const verify = `curl -fsS ${baseUrl}/models \\
         </TabItem>
         <TabItem label="OpenClaw">
           <p>在 <code>models.providers</code> 添加自定义提供商，填写 Base URL、API Key 和模型 ID。</p>
-          <p>将协议字段 <code>api</code> 设为 <code>openai-responses</code>。</p>
+          <p>将协议字段 <code>api</code> 设为 <code>openai-responses</code>。要默认使用中转，将 <code>agents.defaults.model.primary</code> 设为 <code>提供商 ID/模型 ID</code>。</p>
           <a href="https://docs.openclaw.ai/gateway/config-tools/custom-providers">查看 OpenClaw 自定义提供商文档</a>
         </TabItem>
         <TabItem label="其他工具">
