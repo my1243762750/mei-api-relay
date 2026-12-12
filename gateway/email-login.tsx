@@ -30,6 +30,10 @@ export function EmailLogin({ redirectTo }: { redirectTo?: string }) {
   }, [seconds])
 
   const needsConsent = status?.user_agreement_enabled || status?.privacy_policy_enabled
+  const codeComplete = /^[0-9]{6}$/.test(code)
+  const codeHint = codeComplete
+    ? '点击「登录」继续。'
+    : '请输入邮件中的 6 位验证码，10 分钟内有效。'
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy) return
@@ -46,7 +50,6 @@ export function EmailLogin({ redirectTo }: { redirectTo?: string }) {
         setToken(data.data.flow_token)
         setCode('')
         setSeconds(60)
-        setMessage('验证码已发送，10 分钟内有效。若未收到，请查看垃圾邮件。')
       } else {
         const { data } = await api.post('/api/user/email-login/verify', { flow_token: token, code, consent }, { skipAuthRefresh: true })
         if (!data.success) throw new Error(data.message || '验证失败')
@@ -78,12 +81,12 @@ export function EmailLogin({ redirectTo }: { redirectTo?: string }) {
       </div>
       {token && <div className='grid gap-2'>
         <Label htmlFor='mei-code'><KeyRound size={16} /> 验证码</Label>
-        <Input id='mei-code' autoComplete='one-time-code' inputMode='numeric' pattern='[0-9]{6}' maxLength={6} required value={code} placeholder='6 位验证码' onChange={event => setCode(event.target.value)} />
+        <Input id='mei-code' autoComplete='one-time-code' inputMode='numeric' pattern='[0-9]{6}' maxLength={6} required value={code} placeholder='6 位验证码' aria-describedby='mei-code-hint' onChange={event => { setCode(event.target.value); setMessage('') }} />
       </div>}
       {captcha.isTurnstileEnabled && (!token || !seconds) && <Turnstile key={widget} siteKey={captcha.turnstileSiteKey} onVerify={captcha.setTurnstileToken} onExpire={() => captcha.setTurnstileToken('')} />}
       <LegalConsent status={status} checked={consent} onCheckedChange={setConsent} />
-      <p aria-live='polite' className='text-muted-foreground text-sm empty:hidden'>{message}</p>
-      <Button type='submit' className='w-full' disabled={busy || !email.trim() || Boolean(needsConsent && !consent) || (token ? code.length !== 6 : captcha.isTurnstileEnabled && !captcha.turnstileToken)}>
+      <p id='mei-code-hint' aria-live='polite' className='text-muted-foreground text-sm empty:hidden'>{message || (token && !busy && (!codeComplete || !needsConsent || consent) ? codeHint : '')}</p>
+      <Button type='submit' className='w-full' disabled={busy || !email.trim() || Boolean(needsConsent && !consent) || (token ? !codeComplete : captcha.isTurnstileEnabled && !captcha.turnstileToken)}>
         {token ? <LogIn /> : <Mail />} {busy ? '处理中…' : token ? '登录' : '获取验证码'}
       </Button>
       {token && <Button type='submit' name='resend' formNoValidate variant='ghost' className='w-full' disabled={busy || seconds > 0 || (captcha.isTurnstileEnabled && !captcha.turnstileToken)}>{seconds ? seconds + ' 秒后可重发' : '重新发送验证码'}</Button>}
