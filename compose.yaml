@@ -17,7 +17,7 @@ services:
       retries: 20
     restart: unless-stopped
   gateway:
-    image: calciumion/new-api:v1.0.0-rc.52
+    build: ./gateway
     restart: unless-stopped
     environment:
       TZ: ${TZ:-Asia/Shanghai}

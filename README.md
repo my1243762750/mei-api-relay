@@ -15,7 +15,7 @@
 
 ## 本地启动
 
-1. 🐳 **克隆并启动**（需 Docker Compose v2，首次构建会访问 Docker Hub 和 npm）
+1. 🐳 **克隆并启动**（需 Docker Compose v2，首次构建需访问 GitHub、Docker Hub、npm 和 Go 模块源）
 
    ```bash
    git clone https://github.com/my1243762750/mei-api-relay.git
@@ -26,6 +26,8 @@
    命令会等待服务就绪。若 npm 下载失败，可在 `.env` 里把 `NPM_REGISTRY` 设为可信且 Docker 能访问的镜像源后重试。
 
 2. 👤 **创建管理员**，打开 [初始化页面](http://localhost:8080/setup)。若启动检查失败，运行 `docker compose logs --tail=50 gateway portal`。
+   开放客户注册时，配置 Resend 或 SMTP，并开启注册、密码注册和邮箱验证。客户在登录页验证邮箱，首次登录自动建号，管理员仍可用密码登录。
+
 3. 🔌 **配置模型**，在「渠道」添加上游地址、密钥和模型，再到「系统设置 → 计费 → 模型定价」补齐自定义模型的价格。
 
    OpenAI 类型渠道会自动拼接 `/v1/...`，上游地址示例为 `https://api.openai.com`。
