@@ -78,6 +78,114 @@ index 771d608..36772b0 100644
 @@ -31,0 +33,2 @@ export function SignUp() {
 +  if (status?.email_verification) return <SignIn />
 +
+diff --git a/web/src/features/profile/components/profile-header.tsx b/web/src/features/profile/components/profile-header.tsx
+index d31a2a9..6818bdf 100644
+--- a/web/src/features/profile/components/profile-header.tsx
++++ b/web/src/features/profile/components/profile-header.tsx
+@@ -19 +19,2 @@ For commercial licensing, please contact support@quantumnous.com
+-import { Activity, BarChart3, WalletCards } from 'lucide-react'
++import { Activity, BarChart3, Pencil, WalletCards } from 'lucide-react'
++import { useState } from 'react'
+@@ -21,0 +23 @@ import { useTranslation } from 'react-i18next'
++import { Dialog } from '@/components/dialog'
+@@ -23,0 +26 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
++import { Button } from '@/components/ui/button'
+@@ -25,0 +29,2 @@ import { IconBadge, type IconBadgeTone } from '@/components/ui/icon-badge'
++import { Input } from '@/components/ui/input'
++import { Label } from '@/components/ui/label'
+@@ -40,0 +46,2 @@ interface ProfileHeaderProps {
++  saving: boolean
++  onSaveDisplayName: (displayName: string) => Promise<boolean>
+@@ -43 +50,6 @@ interface ProfileHeaderProps {
+-export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
++export function ProfileHeader({
++  profile,
++  loading,
++  saving,
++  onSaveDisplayName,
++}: ProfileHeaderProps) {
+@@ -44,0 +57,2 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
++  const [editOpen, setEditOpen] = useState(false)
++  const [draftName, setDraftName] = useState('')
+@@ -134,0 +149,60 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
++              <Dialog
++                title={t('Display Name')}
++                open={editOpen}
++                onOpenChange={(open) => {
++                  if (saving) return
++                  if (open) setDraftName(displayName)
++                  setEditOpen(open)
++                }}
++                contentClassName='sm:max-w-sm'
++                trigger={
++                  <Button variant='ghost' size='sm' className='shrink-0'>
++                    <Pencil />
++                    <span className='sr-only sm:not-sr-only'>{t('Edit')}</span>
++                  </Button>
++                }
++                footer={
++                  <>
++                    <Button
++                      variant='outline'
++                      disabled={saving}
++                      onClick={() => setEditOpen(false)}
++                    >
++                      {t('Cancel')}
++                    </Button>
++                    <Button
++                      type='submit'
++                      form='profile-display-name'
++                      disabled={
++                        saving ||
++                        !draftName.trim() ||
++                        draftName.trim() === displayName
++                      }
++                    >
++                      {t('Save Changes')}
++                    </Button>
++                  </>
++                }
++              >
++                <form
++                  id='profile-display-name'
++                  className='grid gap-2'
++                  onSubmit={async (event) => {
++                    event.preventDefault()
++                    const nextName = draftName.trim()
++                    if (saving || !nextName || nextName === displayName) return
++                    if (await onSaveDisplayName(nextName)) setEditOpen(false)
++                  }}
++                >
++                  <Label htmlFor='profile-name'>{t('Display Name')}</Label>
++                  <Input
++                    id='profile-name'
++                    autoComplete='nickname'
++                    maxLength={20}
++                    required
++                    value={draftName}
++                    disabled={saving}
++                    onChange={(event) => setDraftName(event.target.value)}
++                  />
++                </form>
++              </Dialog>
+diff --git a/web/src/features/profile/index.tsx b/web/src/features/profile/index.tsx
+index 6de8001..e80ced7 100644
+--- a/web/src/features/profile/index.tsx
++++ b/web/src/features/profile/index.tsx
+@@ -35 +35,2 @@ export function Profile() {
+-  const { profile, loading, refreshProfile } = useProfile()
++  const { profile, loading, updating, refreshProfile, updateProfile } =
++    useProfile()
+@@ -54 +55,8 @@ export function Profile() {
+-            <ProfileHeader profile={profile} loading={loading} />
++            <ProfileHeader
++              profile={profile}
++              loading={loading}
++              saving={updating}
++              onSaveDisplayName={(displayName) =>
++                updateProfile({ display_name: displayName })
++              }
++            />
 diff --git a/web/src/features/users/components/users-columns.tsx b/web/src/features/users/components/users-columns.tsx
 index cbb2cb9..ca3eb6c 100644
 --- a/web/src/features/users/components/users-columns.tsx
