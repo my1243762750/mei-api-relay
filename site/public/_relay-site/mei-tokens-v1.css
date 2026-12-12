@@ -150,3 +150,33 @@
   --mei-shadow-xl: 0px 8px 24px -4px rgba(0, 0, 0, 0.45);
   --mei-shadow-2xl: 0px 16px 48px -8px rgba(0, 0, 0, 0.5);
 }
+
+/* Shared keyboard and form focus across the portal and gateway. */
+:root :focus-visible,
+:root :is(input, textarea, select, [contenteditable='true']):focus,
+:root :is([data-slot='input-group'], [data-slot='combobox-chips'], [class~='focus-within:ring-3']):focus-within,
+:root [data-slot='input-otp-slot'][data-active='true'] {
+  --mei-focus-color: var(--mei-action);
+  box-shadow: none !important;
+  outline: 1px solid var(--mei-focus-color) !important;
+  outline-offset: -1px !important;
+  border-color: var(--mei-focus-color) !important;
+}
+
+:root :is([aria-invalid='true']:focus, [data-slot='input-group']:has([aria-invalid='true']):focus-within) {
+  --mei-focus-color: var(--destructive, var(--mei-error-base));
+}
+
+:root :is([data-slot='input-group'], [data-slot='combobox-chips'], [class~='focus-within:ring-3']) :is(input, textarea):focus,
+:root input[data-input-otp]:focus {
+  outline: none !important;
+}
+
+@media (forced-colors: active) {
+  :root :focus-visible,
+  :root :is(input, select, textarea):focus,
+  :root :is([data-slot='input-group'], [data-slot='combobox-chips'], [class~='focus-within:ring-3']):focus-within,
+  :root [data-slot='input-otp-slot'][data-active='true'] {
+    --mei-focus-color: Highlight;
+  }
+}
