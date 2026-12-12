@@ -15,12 +15,39 @@
 
 ## 本地启动
 
-安装 Docker 和 Docker Compose。在项目目录运行 `docker compose up --build -d`，打开 [初始化页面](http://localhost:8080/setup)，创建自己的管理员。然后在控制台的「渠道」添加自己的上游地址、密钥和模型，在「API 密钥」创建客户端密钥。默认 API 地址为 `http://localhost:8080/v1`。指南中的模型 ID 是示例，按自己的渠道填写。
+1. 🐳 **克隆并启动**（需 Docker 和 Docker Compose）
+
+   ```bash
+   git clone https://github.com/my1243762750/mei-api-relay.git
+   cd mei-api-relay
+   docker compose up --build -d
+   ```
+
+2. 👤 **创建管理员**，打开 [初始化页面](http://localhost:8080/setup)。
+3. 🔌 **添加上游**，在「渠道」填写上游地址、密钥和模型。
+4. 🔑 **接入客户端**，在「API 密钥」生成密钥。填入密钥、已启用的模型 ID 和 `http://localhost:8080/v1`。
 
 ## 环境变量
 
-默认值可直接启动。需要自定义时，将 `.env.example` 复制成 `.env`。`MEI_BIND` 和 `MEI_PORT` 设置监听地址与端口，`PUBLIC_ORIGIN` 设置页面和文档展示的访问地址，改后重新构建。`SESSION_SECRET` 用 `openssl rand -hex 32` 生成并持久保存。`TZ` 设置时区。
+⚙️ 本地可直接用默认值。自定义时，把 [`.env.example`](.env.example) 复制为 `.env`。
+
+| 变量 | 用途 |
+| --- | --- |
+| `MEI_BIND`、`MEI_PORT` | 监听地址和端口 |
+| `PUBLIC_ORIGIN` | 对外访问地址，修改后重新构建 |
+| `SESSION_SECRET` | 用 `openssl rand -hex 32` 生成并保存 |
+| `TZ` | 时区 |
 
 ## 部署
 
-将 HTTPS 反向代理接到本机的 Compose 端口。把 `PUBLIC_ORIGIN` 和 `SESSION_COOKIE_TRUSTED_URL` 设置为外部 HTTPS 源，设置 `SESSION_COOKIE_SECURE=true`，并配置独有的 `SESSION_SECRET`。运行 `docker compose up --build -d` 后，在控制台将服务器地址设置为自己的域名。备份 `.env` 和 `data/`，其中包含本站的配置和 SQLite 数据。
+1. 🔒 **先初始化**，按上面的本地步骤创建管理员。
+2. 📝 **配置 `.env`**，换成自己的域名，并生成独有的 `SESSION_SECRET`。
+
+   ```dotenv
+   PUBLIC_ORIGIN=https://relay.example.com
+   SESSION_COOKIE_TRUSTED_URL=https://relay.example.com
+   SESSION_COOKIE_SECURE=true
+   ```
+
+3. 🌐 **接入 HTTPS**，运行 `docker compose up --build -d`，将 HTTPS 反代到 `127.0.0.1:8080`，在控制台填写对外服务器地址。
+4. 💾 **备份** `.env` 和 `data/`，保留配置和 SQLite 数据。
