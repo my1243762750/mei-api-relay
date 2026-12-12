@@ -30,7 +30,7 @@
 
    OpenAI 类型渠道会自动拼接 `/v1/...`，上游地址示例为 `https://api.openai.com`。
 
-4. 🔑 **接入客户端**，在「API 密钥」生成与渠道同分组的密钥。客户端填写该密钥、模型 ID 和 `http://localhost:8080/v1`。
+4. 🔑 **接入客户端**，在「API 密钥」生成与渠道同分组的密钥。客户端填写该密钥、自己配置的模型 ID 和 `http://localhost:8080/v1`。
 5. ✅ **验证接入**，在 Bash 中运行下面的命令并输入密钥。确认返回自己的模型 ID，再用客户端发一条测试消息。
 
    ```bash
@@ -56,8 +56,8 @@
 
 ## 部署
 
-1. 🔒 **先初始化**，按本地步骤创建管理员，再开放公网入口。
-2. 📝 **配置 `.env`**，复制 `.env.example`，换成自己的 HTTPS 域名，并生成独有的 `SESSION_SECRET`。
+1. 🔒 **先初始化**，在服务器上克隆并启动项目。在自己的电脑执行 `ssh -N -L 8080:127.0.0.1:8080 用户名@服务器地址`，保持终端打开，再访问 [初始化页面](http://localhost:8080/setup) 创建管理员。
+2. 📝 **配置 `.env`**，复制 `.env.example`，换成自己的 HTTPS 域名，并将 `openssl rand -hex 32` 的输出填入 `SESSION_SECRET`。
 
    ```dotenv
    PUBLIC_ORIGIN=https://relay.example.com
@@ -67,7 +67,7 @@
 
 3. 🌐 **接入 HTTPS**，运行 `docker compose up --build --wait`。域名解析到服务器并配置证书后，将 HTTPS 反代到 `127.0.0.1:8080`。
 4. ✅ **用域名复验**，登录控制台，将「服务器地址」设为 `PUBLIC_ORIGIN`，再把本地验证命令的地址替换成 `https://自己的域名/v1/models`。
-5. 💾 **备份** `.env` 和 `data/`，保留配置和 SQLite 数据。
+5. 💾 **备份**，用 `docker compose stop gateway` 暂停 API 服务，复制 `.env` 和整个 `data/` 目录，再运行 `docker compose start gateway`。
 
 <details>
 <summary>展开 Nginx HTTPS 示例</summary>
