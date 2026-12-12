@@ -2,9 +2,16 @@
 
 自托管的 OpenAI 兼容 API 网关，让 Codex CLI、OpenClaw 和其他客户端通过同一个地址接入模型。提供模型广场、用量看板和密钥管理，基于 New API、Astro Starlight、Nginx 和 SQLite。
 
-[在线预览](https://meiyang886.top/) · [接入指南](https://meiyang886.top/guide/) · [本地启动](#本地启动)
+[在线预览](https://meiyang886.top/) · [界面预览](#界面预览) · [接入指南](https://meiyang886.top/guide/) · [本地启动](#本地启动)
 
-![MEI 中转首页，展示连接地址、示例模型和兼容接口](docs/home-preview.jpg)
+## 界面预览
+
+[![MEI 中转首页，展示连接地址、示例模型和兼容接口](docs/home-preview.jpg)](docs/home-preview.jpg)
+
+<p align="center">
+  <a href="docs/models-preview.jpg"><img src="docs/models-preview.jpg" width="49%" alt="模型广场，展示模型筛选和输入、输出定价"></a>
+  <a href="docs/guide-preview.jpg"><img src="docs/guide-preview.jpg" width="49%" alt="接入指南，展示连接参数与 Codex CLI 配置"></a>
+</p>
 
 ## 本地启动
 
