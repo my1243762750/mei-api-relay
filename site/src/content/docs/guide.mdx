@@ -27,6 +27,9 @@ base_url = "${baseUrl}"
 env_key = "CODEX_RELAY_KEY"
 wire_api = "responses"
 supports_websockets = false`;
+export const readKey = `printf 'MEI API Key: '
+read -rs CODEX_RELAY_KEY && export CODEX_RELAY_KEY
+printf '\\n'`;
 export const verify = `curl -fsS ${baseUrl}/models \\
   -H "Authorization: Bearer $CODEX_RELAY_KEY"`;
 
@@ -44,7 +47,7 @@ export const verify = `curl -fsS ${baseUrl}/models \\
           <dd>向管理员领取，或登录后在 <a href="/keys">密钥管理</a> 创建。</dd>
         </div>
         <div>
-          <dt>模型 ID</dt>
+          <dt>示例模型 ID</dt>
           <dd><Code code={model} lang="text" frame="none" /></dd>
         </div>
         <div>
@@ -58,8 +61,10 @@ export const verify = `curl -fsS ${baseUrl}/models \\
       <h2 id="tool-title"><Icon name="setting" />配置你的工具</h2>
       <Tabs>
         <TabItem label="Codex CLI">
-          <p>把 API Key 存为环境变量 <code>CODEX_RELAY_KEY</code>，将以下配置合并到 <code>~/.codex/config.toml</code>。</p>
+          <p>把以下配置合并到 <code>~/.codex/config.toml</code>，将 <code>model</code> 换成你的密钥可用的模型 ID。</p>
           <Code code={codexConfig} lang="toml" title="config.toml" wrap={true} />
+          <p>在启动 Codex 的同一个 Bash 或 Zsh 终端中运行以下命令，输入 MEI API Key 后按回车。</p>
+          <Code code={readKey} lang="bash" frame="none" wrap={true} />
         </TabItem>
         <TabItem label="OpenClaw">
           <p>在 <code>models.providers</code> 添加自定义提供商，填写 Base URL、API Key 和模型 ID。</p>
@@ -77,7 +82,7 @@ export const verify = `curl -fsS ${baseUrl}/models \\
   <section className="guide-card guide-verify" aria-labelledby="verify-title">
     <div>
       <h2 id="verify-title"><Icon name="approve-check-circle" />验证连接</h2>
-      <p>设置 <code>CODEX_RELAY_KEY</code> 后运行。返回 401 时请核对密钥。</p>
+      <p>设置 <code>CODEX_RELAY_KEY</code> 后运行，确认列表包含要使用的模型 ID。返回 401 时请核对密钥。</p>
     </div>
     <Code code={verify} lang="bash" frame="none" wrap={true} />
   </section>
