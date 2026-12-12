@@ -15,17 +15,17 @@
 
 ## 本地启动
 
-1. 🐳 **克隆并启动**（需 Docker Compose，首次构建会访问 Docker Hub 和 npm）
+1. 🐳 **克隆并启动**（需 Docker Compose v2，首次构建会访问 Docker Hub 和 npm）
 
    ```bash
    git clone https://github.com/my1243762750/mei-api-relay.git
    cd mei-api-relay
-   docker compose up --build -d
+   docker compose up --build --wait
    ```
 
-   首次构建若下载超时，检查 Docker Hub 和 npm 的访问后重试。
+   命令会等待服务就绪。若 npm 下载失败，可在 `.env` 里把 `NPM_REGISTRY` 设为可信且 Docker 能访问的镜像源后重试。
 
-2. 👤 **创建管理员**，打开 [初始化页面](http://localhost:8080/setup)。若刚启动时返回 `502`，稍等后刷新。仍失败可运行 `docker compose logs --tail=50 gateway portal`。
+2. 👤 **创建管理员**，打开 [初始化页面](http://localhost:8080/setup)。若启动检查失败，运行 `docker compose logs --tail=50 gateway portal`。
 3. 🔌 **配置模型**，在「渠道」添加上游地址、密钥和模型，再到「系统设置 → 计费 → 模型定价」补齐自定义模型的价格。
 
    OpenAI 类型渠道会自动拼接 `/v1/...`，上游地址示例为 `https://api.openai.com`。
@@ -48,8 +48,9 @@
 
 | 变量 | 用途 |
 | --- | --- |
-| `MEI_BIND`、`MEI_PORT` | 监听地址和端口 |
-| `PUBLIC_ORIGIN` | 对外访问地址，无路径或尾部斜杠。改端口时一并修改并重新构建 |
+| `MEI_BIND`、`MEI_PORT` | 监听地址和端口。修改端口后，同步调整本地示例中的 `8080` |
+| `PUBLIC_ORIGIN` | 默认 `http://localhost:<MEI_PORT>`。部署时填外部 HTTPS 地址，无路径或尾部斜杠 |
+| `NPM_REGISTRY` | 前端构建的 npm 源，默认 `https://registry.npmjs.org/` |
 | `SESSION_SECRET` | 用 `openssl rand -hex 32` 生成并保存 |
 | `TZ` | 时区 |
 
@@ -64,7 +65,7 @@
    SESSION_COOKIE_SECURE=true
    ```
 
-3. 🌐 **接入 HTTPS**，运行 `docker compose up --build -d`。域名解析到服务器并配置证书后，将 HTTPS 反代到 `127.0.0.1:8080`。
+3. 🌐 **接入 HTTPS**，运行 `docker compose up --build --wait`。域名解析到服务器并配置证书后，将 HTTPS 反代到 `127.0.0.1:8080`。
 4. ✅ **用域名复验**，登录控制台，将「服务器地址」设为 `PUBLIC_ORIGIN`，再把本地验证命令的地址替换成 `https://自己的域名/v1/models`。
 5. 💾 **备份** `.env` 和 `data/`，保留配置和 SQLite 数据。
 

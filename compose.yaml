@@ -3,11 +3,17 @@ services:
     build:
       context: ./site
       args:
-        PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:8080}
+        PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:${MEI_PORT:-8080}}
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
     ports:
       - "${MEI_BIND:-127.0.0.1}:${MEI_PORT:-8080}:80"
     depends_on:
       - gateway
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/api/setup]
+      interval: 3s
+      timeout: 2s
+      retries: 20
     restart: unless-stopped
   gateway:
     image: calciumion/new-api:v1.0.0-rc.52

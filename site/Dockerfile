@@ -1,7 +1,8 @@
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+ARG NPM_REGISTRY=https://registry.npmjs.org/
+RUN npm ci --no-audit --no-fund --registry="$NPM_REGISTRY" --replace-registry-host=always
 COPY . .
 ARG PUBLIC_ORIGIN=http://localhost:8080
 ENV PUBLIC_ORIGIN=${PUBLIC_ORIGIN}
