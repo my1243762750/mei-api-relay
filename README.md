@@ -1,6 +1,10 @@
-# MEI 中转
+# <img src="site/public/_relay-site/relay-logo-v1.svg" width="32" height="32" alt=""> MEI 中转
 
-自托管的 OpenAI 兼容 API 网关，提供接入指南、模型广场、用量看板和密钥管理。使用 New API、Astro Starlight、Nginx 和 SQLite。
+自托管的 OpenAI 兼容 API 网关，让 Codex CLI、OpenClaw 和其他客户端通过同一个地址接入模型。提供模型广场、用量看板和密钥管理，基于 New API、Astro Starlight、Nginx 和 SQLite。
+
+[在线预览](https://meiyang886.top/) · [接入指南](https://meiyang886.top/guide/) · [本地启动](#本地启动)
+
+![MEI 中转首页，展示连接地址、示例模型和兼容接口](docs/home-preview.jpg)
 
 ## 本地启动
 
