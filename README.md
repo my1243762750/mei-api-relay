@@ -2,7 +2,7 @@
 
 自托管的 OpenAI 兼容 API 网关，让 Codex CLI、OpenClaw 和其他客户端通过同一个地址接入模型。提供模型广场、用量看板和密钥管理，基于 New API、Astro Starlight、Nginx 和 SQLite。
 
-[在线预览](https://meiyang886.top/) · [界面预览](#界面预览) · [接入指南](https://meiyang886.top/guide/) · [本地启动](#本地启动)
+[在线预览](https://meiyang886.top/mei-relay/) · [界面预览](#界面预览) · [接入指南](https://meiyang886.top/guide/) · [本地启动](#本地启动)
 
 ## 界面预览
 

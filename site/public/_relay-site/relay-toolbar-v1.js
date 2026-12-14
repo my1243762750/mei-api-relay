@@ -1,5 +1,6 @@
 (() => {
   const gateway = document.body.hasAttribute('data-relay-gateway');
+  const relayHome = '/mei-relay/';
   const searchTarget = '/dashboard/overview#mei-search';
   const appearanceTarget = '/dashboard/overview#mei-appearance';
   const themeKey = 'newapi:theme:v1:mode';
@@ -17,6 +18,15 @@
     ja: ['ホーム', 'コンソール', 'モデル広場', 'ランキング', 'ドキュメント', 'このサービスについて', '検索', '通知', '言語を変更', 'テーマの切り替え', 'マイアカウント', 'ログイン', 'ライト', 'ダーク', 'システム', 'プロフィール', 'セキュリティとアクセス', 'ウォレット', 'ログアウト', '外観設定', '通知はありません', '読み込み中…', '通知を読み込めません', 'このセッションからログアウトしますか？', 'ログアウトできません'],
     vi: ['Trang chủ', 'Bảng điều khiển', 'Quảng trường mô hình', 'Bảng xếp hạng', 'Tài liệu', 'Giới thiệu', 'Tìm kiếm', 'Thông báo', 'Đổi ngôn ngữ', 'Chuyển đổi giao diện', 'Tài khoản', 'Đăng nhập', 'Sáng', 'Tối', 'Hệ thống', 'Hồ sơ', 'Bảo mật và truy cập', 'Ví', 'Đăng xuất', 'Giao diện', 'Không có thông báo', 'Đang tải…', 'Không thể tải thông báo', 'Đăng xuất khỏi phiên này?', 'Không thể đăng xuất'],
   };
+  const roleLabels = {
+    en: ['Admin', 'Super Admin'],
+    zhCN: ['管理员', '超级管理员'],
+    zhTW: ['管理員', '超級管理員'],
+    fr: ['Administrateur', 'Super Administrateur'],
+    ru: ['Администратор', 'Суперадмин'],
+    ja: ['管理者', 'スーパー管理者'],
+    vi: ['Quản trị viên', 'Siêu Quản trị viên'],
+  };
   const icons = {
     search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
     notices: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
@@ -30,6 +40,8 @@
 
   let active;
   let currentHost;
+  let publicRole;
+  let roleRequest;
 
   function signedIn() {
     return document.cookie.split(';').some((part) => part.trim() === 'new_api_has_session=1');
@@ -89,6 +101,23 @@
     const data = await response.json();
     if (!response.ok || !data.success) throw new Error('Public site data is unavailable');
     return data.data;
+  }
+
+  function refreshPublicRole() {
+    if (gateway || document.hidden) return;
+    if (!signedIn()) {
+      publicRole = undefined;
+      updateAccount?.();
+      return;
+    }
+    if (roleRequest) return;
+    roleRequest = publicData('/api/user/auth/account-role')
+      .then((data) => { publicRole = data?.role; })
+      .catch(() => { publicRole = undefined; })
+      .finally(() => {
+        roleRequest = undefined;
+        updateAccount?.();
+      });
   }
 
   function plainText(value) {
@@ -218,6 +247,10 @@
       });
     });
     accountButton.classList.add('relay-toolbar__account');
+    const accountRole = document.createElement('span');
+    accountRole.className = 'relay-toolbar__account-role';
+    accountRole.hidden = true;
+    accountButton.append(accountRole);
     const loginLink = document.createElement('a');
     loginLink.href = '/sign-in?redirect=%2Fdashboard';
     loginLink.textContent = login;
@@ -225,13 +258,25 @@
     toolbar.append(loginLink, panel);
 
     const updateAccount = () => {
-      accountButton.hidden = !signedIn();
-      loginLink.hidden = signedIn();
+      const session = signedIn();
+      const [admin, root] = roleLabels[language] || roleLabels.en;
+      const role = !session ? '' : gateway
+        ? host.querySelector('[data-relay-account-role]')?.dataset.relayAccountRole ?? ''
+        : publicRole === 100 ? root : publicRole === 10 ? admin : '';
+      accountButton.hidden = !session;
+      loginLink.hidden = session;
+      if (accountRole.textContent !== role) {
+        accountRole.textContent = role;
+        accountRole.hidden = !role;
+        const label = role ? `${account} · ${role}` : account;
+        accountButton.title = label;
+        accountButton.setAttribute('aria-label', label);
+      }
     };
     updateAccount();
     if (!gateway) {
       const nav = host.querySelector('nav');
-      for (const [path, name] of [['/', home], ['/dashboard', consoleLabel], ['/pricing', models], ['/rankings', rankings], ['/guide/', docs], ['/about', about]]) {
+      for (const [path, name] of [[relayHome, home], ['/dashboard', consoleLabel], ['/pricing', models], ['/rankings', rankings], ['/guide/', docs], ['/about', about]]) {
         const link = nav?.querySelector(`a[href="${path}"]`);
         if (link && link.textContent !== name) link.textContent = name;
       }
@@ -253,6 +298,9 @@
         updateAccount = mounted.updateAccount;
       }
     }
+    if (gateway && host) {
+      for (const link of host.querySelectorAll('a[href="/"]')) link.setAttribute('href', relayHome);
+    }
     updateAccount?.();
     activateWorkspaceIntent();
   }
@@ -263,12 +311,23 @@
   document.addEventListener('pointerdown', (event) => {
     if (active && !active.panel.parentElement.contains(event.target)) closePanel();
   });
-  window.addEventListener('pageshow', mount);
+  window.addEventListener('pageshow', (event) => {
+    mount();
+    if (event.persisted) refreshPublicRole();
+  });
   window.addEventListener('hashchange', mount);
-  document.addEventListener('visibilitychange', mount);
+  document.addEventListener('visibilitychange', () => {
+    mount();
+    refreshPublicRole();
+  });
   if (gateway) {
     const observer = new MutationObserver(mount);
-    observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+    observer.observe(document.getElementById('root'), {
+      childList: true,
+      subtree: true,
+      attributeFilter: ['data-relay-account-role'],
+    });
   }
   mount();
+  refreshPublicRole();
 })();

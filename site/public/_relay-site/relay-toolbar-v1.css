@@ -56,6 +56,14 @@
 }
 
 .relay-toolbar__account:not([hidden]) { min-width: var(--mei-space-9); }
+.relay-toolbar__account:has(.relay-toolbar__account-role:not([hidden])) {
+  gap: var(--mei-space-1-5);
+  padding-inline: var(--mei-space-2);
+  background: var(--mei-active);
+  color: var(--mei-action);
+  font-weight: var(--mei-weight-semibold);
+}
+.relay-toolbar__account-role { font-size: var(--mei-text-xs); }
 .relay-toolbar__login:not([hidden]) { padding-inline: var(--mei-space-2-5); background: var(--mei-action); color: var(--mei-on-action); }
 .relay-toolbar__login:hover { background: var(--mei-action-hover); }
 
@@ -115,5 +123,16 @@ body[data-relay-gateway] #root header > div[data-relay-toolbar] > div:has(> div 
   .relay-toolbar__button { min-width: var(--mei-space-8); height: var(--mei-space-8); }
   .relay-toolbar__search { width: var(--mei-space-8); }
   .relay-toolbar__button svg { width: 17px; height: 17px; }
+  .relay-toolbar__account:has(.relay-toolbar__account-role:not([hidden])) svg { display: none; }
+  .relay-toolbar__account-role { max-inline-size: 6rem; overflow: hidden; text-overflow: ellipsis; }
   body[data-relay-gateway] #root header div[class*='system-brand'] { max-width: calc(100% - 11rem); }
+  body[data-relay-gateway] #root header > div[data-relay-toolbar]:has(.relay-toolbar__account-role:not([hidden])) {
+    column-gap: var(--mei-space-0-5);
+
+    & > div[class*='system-brand'] { max-width: none; }
+    & > div[class*='system-brand'] > button { width: var(--mei-space-7); }
+    & > .relay-toolbar { position: relative; inset: auto; translate: none; flex: none; }
+    & .relay-toolbar__button { min-width: var(--mei-space-7); }
+    & .relay-toolbar__search { width: var(--mei-space-7); }
+  }
 }

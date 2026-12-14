@@ -14,9 +14,9 @@ export default defineConfig({
       head: [
         { tag: 'link', attrs: { rel: 'stylesheet', href: '/_relay-site/mei-tokens-v1.css?v=2' } },
         { tag: 'link', attrs: { rel: 'stylesheet', href: '/_relay-site/relay-header-v1.css' } },
-        { tag: 'link', attrs: { rel: 'stylesheet', href: '/_relay-site/relay-toolbar-v1.css' } },
+        { tag: 'link', attrs: { rel: 'stylesheet', href: '/_relay-site/relay-toolbar-v1.css?v=2' } },
         { tag: 'script', attrs: { src: '/_relay-site/portal-navigation-v1.js' } },
-        { tag: 'script', attrs: { src: '/_relay-site/relay-toolbar-v1.js', defer: true } },
+        { tag: 'script', attrs: { src: '/_relay-site/relay-toolbar-v1.js?v=3', defer: true } },
       ],
       customCss: ['./src/styles/portal-mei.css', './src/styles/landing.css'],
       sidebar: [{ label: '快速开始', items: [{ slug: 'guide' }] }],

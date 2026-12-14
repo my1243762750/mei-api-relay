@@ -17,6 +17,8 @@ index 46195c2..e7c5a1a 100644
 @@ -45,0 +46,2 @@ func SetApiRouter(router *gin.Engine) {
 +		apiRouter.POST("/user/email-login/code", middleware.EmailVerificationRateLimit(), middleware.TurnstileCheck(), anonymousRequestBodyLimit, controller.SendEmailLoginCode)
 +		apiRouter.POST("/user/email-login/verify", middleware.EmailLoginVerifyRateLimit(), anonymousRequestBodyLimit, controller.CompleteEmailLogin)
+@@ -78,0 +81 @@ func SetApiRouter(router *gin.Engine) {
++			userRoute.GET("/auth/account-role", middleware.DisableCache(), middleware.SessionCookieOriginGuard(), controller.GetAccountRole)
 diff --git a/web/src/components/data-table/core/data-table-view.tsx b/web/src/components/data-table/core/data-table-view.tsx
 index 08f1b70..12d7fed 100644
 --- a/web/src/components/data-table/core/data-table-view.tsx
@@ -45,6 +47,21 @@ index 70575d7..efa983a 100644
 @@ -75 +75 @@ export function TableEmpty({
 -        <Empty>
 +        <Empty className='sticky start-0 max-w-[100cqi] whitespace-normal'>
+diff --git a/web/src/components/profile-dropdown.tsx b/web/src/components/profile-dropdown.tsx
+--- a/web/src/components/profile-dropdown.tsx
++++ b/web/src/components/profile-dropdown.tsx
+@@ -49,0 +50,2 @@ export function ProfileDropdown() {
++  const privilegedRole =
++    isSuperAdmin || user?.role === ROLE.ADMIN ? roleLabel : undefined
+@@ -63 +65,7 @@ export function ProfileDropdown() {
+-          render={<Button variant='ghost' className='relative size-6 p-0' />}
++          render={
++            <Button
++              variant='ghost'
++              className='relative size-6 p-0'
++              data-relay-account-role={privilegedRole}
++            />
++          }
 diff --git a/web/src/features/auth/sign-in/index.tsx b/web/src/features/auth/sign-in/index.tsx
 index 1b76aad..2f540d2 100644
 --- a/web/src/features/auth/sign-in/index.tsx
@@ -216,3 +233,60 @@ index cbb2cb9..ca3eb6c 100644
 -        minSize: 240,
 +        size: 210,
 +        minSize: 210,
+diff --git a/controller/auth_session.go b/controller/auth_session.go
+--- a/controller/auth_session.go
++++ b/controller/auth_session.go
+@@ -44,0 +45,18 @@
++}
++
++func GetAccountRole(c *gin.Context) {
++	setAuthNoStore(c)
++	rawRefreshToken, err := c.Cookie(service.RefreshCookieName)
++	if err != nil {
++		writeAuthSessionError(c, service.ErrRefreshTokenInvalid)
++		return
++	}
++	role, err := service.GetRefreshSessionRole(rawRefreshToken)
++	if err != nil {
++		writeAuthSessionError(c, err)
++		return
++	}
++	if role != common.RoleRootUser && role != common.RoleAdminUser {
++		role = 0
++	}
++	c.JSON(http.StatusOK, gin.H{"success": true, "data": gin.H{"role": role}})
+diff --git a/service/auth_session.go b/service/auth_session.go
+--- a/service/auth_session.go
++++ b/service/auth_session.go
+@@ -3,0 +4 @@
++	"crypto/hmac"
+@@ -231,0 +233,29 @@
++}
++
++func GetRefreshSessionRole(rawRefreshToken string) (int, error) {
++	sid, secret, ok := splitRefreshToken(rawRefreshToken)
++	if !ok {
++		return 0, ErrRefreshTokenInvalid
++	}
++	session, err := model.GetUserSessionBySID(sid)
++	if err != nil {
++		return 0, err
++	}
++	now := time.Now().Unix()
++	if session.Status != model.UserSessionStatusActive || session.RevokedAt != 0 || session.ExpiresAt <= now {
++		return 0, ErrLoginSessionRevoked
++	}
++	digest := []byte(hashRefreshSecret(secret))
++	current := hmac.Equal(digest, []byte(session.RefreshHash))
++	recent := now <= session.PreviousValidUntil && hmac.Equal(digest, []byte(session.PreviousRefreshHash))
++	if !current && !recent {
++		return 0, ErrRefreshTokenInvalid
++	}
++	user, err := model.GetSelfUserById(session.UserID)
++	if err != nil {
++		return 0, err
++	}
++	if user.Status != common.UserStatusEnabled || user.AuthVersion != session.UserAuthVersion {
++		return 0, ErrLoginSessionRevoked
++	}
++	return user.Role, nil

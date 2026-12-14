@@ -1,5 +1,6 @@
 (() => {
   const gateway = document.currentScript?.dataset.relayView === 'gateway';
+  const relayHome = '/mei-relay/';
   const gatewayKey = 'newapi:theme:v1:mode';
   const portalKey = 'starlight-theme';
 
@@ -45,15 +46,17 @@
     if (destination.origin !== location.origin) return;
     const isGuide = destination.pathname === '/guide' || destination.pathname.startsWith('/guide/');
     const opensGuideInNewTab = isGuide && link.target === '_blank' && link.closest('#root header');
-    const opensHome = destination.pathname === '/' && (!link.target || link.target === '_self');
+    const opensHome = (destination.pathname === '/' || destination.pathname === relayHome)
+      && (!link.target || link.target === '_self');
     if (!opensGuideInNewTab && !opensHome) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (opensHome) destination.pathname = relayHome;
     location.assign(destination.href);
   }, true);
 
   const loadCanonicalHome = () => {
-    if (location.pathname === '/') location.reload();
+    if (location.pathname === '/') location.replace(relayHome);
   };
 
   window.addEventListener('popstate', loadCanonicalHome);
